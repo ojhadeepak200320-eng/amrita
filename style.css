@@ -1,0 +1,641 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #FFB6C1 0%, #E6E6FA 50%, #9370DB 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: #2c2c2c;
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 105, 180, 0.9);
+    animation: float 6s ease-in-out infinite;
+    font-size: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #9370DB;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: #9370DB;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #FF1493;
+    transform: translateY(-2px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #FF1493;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid #9370DB;
+    white-space: nowrap;
+    animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #9370DB; }
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeIn 2s ease-in 1s forwards;
+}
+
+.hero-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #5a5a5a;
+    opacity: 0;
+    animation: fadeIn 2s ease-in 2s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #4a4a4a;
+    animation: bounce 2s infinite;
+}
+
+.scroll-text {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.scroll-arrow {
+    font-size: 1.5rem;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Section Styles */
+section {
+    padding: 5rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    text-align: center;
+    color: #2c2c2c;
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Message Section */
+.message-section {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.message-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.message-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #2c2c2c;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.message-text:nth-child(1) { animation-delay: 0.2s; }
+.message-text:nth-child(2) { animation-delay: 0.4s; }
+.message-text:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shayari Section */
+.shayari-section {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.shayari-box {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.shayari-box::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #FFB6C1, #9370DB, #FFB6C1);
+    border-radius: 20px;
+    z-index: -1;
+    animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.shayari-content {
+    text-align: center;
+}
+
+.shayari-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #4a4a4a;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.shayari-placeholder {
+    text-align: center;
+    font-style: italic;
+    color: #9370DB;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Quotes Section */
+.quotes-section {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.quotes-carousel {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    height: 200px;
+}
+
+.quote-card {
+    position: absolute;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.5s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.quote-card.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.quote-author {
+    color: #9370DB;
+    font-weight: 600;
+}
+
+/* Confession Section */
+.confession-section {
+    background: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.confession-btn {
+    background: linear-gradient(45deg, #FFB6C1, #9370DB);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 182, 193, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(255, 182, 193, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 182, 193, 0); }
+}
+
+.confession-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.confession-reveal {
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.confession-reveal.hidden {
+    display: none;
+}
+
+.confession-reveal.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.confession-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.confession-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #9370DB;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.confession-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.confession-highlight {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #FF1493;
+    font-weight: 600;
+    margin: 2rem 0;
+}
+
+.confession-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #9370DB;
+    font-style: italic;
+    margin-top: 2rem;
+}
+
+/* Interactive Section */
+.interactive-section {
+    background: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.interactive-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.interactive-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #9370DB;
+    border: 2px solid #9370DB;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.interactive-btn:hover {
+    background: #9370DB;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(147, 112, 219, 0.3);
+}
+
+/* Footer */
+.footer {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2c2c2c;
+    text-align: center;
+    padding: 2rem 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .nav-menu {
+        display: none;
+    }
+    
+    .message-text {
+        font-size: 1.1rem;
+    }
+    
+    .shayari-line {
+        font-size: 1.1rem;
+    }
+    
+    .quote-text {
+        font-size: 1.2rem;
+    }
+    
+    .interactive-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .confession-btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Personal Note */
+.personal-note {
+    background: rgba(255, 255, 255, 0.95);
+    text-align: center;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    font-style: italic;
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Love Question */
+.love-question {
+    background: rgba(255, 255, 255, 0.95);
+    text-align: center;
+    padding: 3rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.love-question h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #9370DB;
+    margin-bottom: 2rem;
+}
+
+.love-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    min-height: 60px;
+}
+
+.love-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.yes-btn {
+    background: linear-gradient(45deg, #FF69B4, #FF1493);
+    color: white;
+}
+
+.yes-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+}
+
+.no-btn {
+    background: #f0f0f0;
+    color: #666;
+    position: absolute;
+    transition: all 0.2s ease;
+}
+
+.love-response {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #FF1493;
+    margin-top: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.love-response.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hidden class utility */
+.hidden {
+    display: none !important;
+}
